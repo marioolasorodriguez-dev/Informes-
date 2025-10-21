@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;line-height:1.45;margin:0;background:#0b1020;color:#eaf0ff}
+main.container{max-width:900px;margin:0 auto;padding:2rem}
+h1{font-size:1.6rem;margin:0 0 1rem 0}
+.steps{background:#121a35;padding:1rem;border-radius:14px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.field{background:#121a35;padding:1rem;border-radius:14px;display:flex;flex-direction:column;gap:.5rem}
+label{font-weight:600}
+button{background:#4f6cff;color:white;border:none;padding:.9rem 1.2rem;border-radius:12px;font-weight:700;cursor:pointer}
+button:hover{opacity:.9}
+pre.log{background:#0f1630;color:#a7b7ff;min-height:160px;border-radius:12px;padding:1rem;overflow:auto;white-space:pre-wrap}
+details{margin-top:1rem}

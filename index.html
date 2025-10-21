@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Extractor de analíticas → Informe</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- PDF.js (versión estable, expone window.pdfjsLib) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // Configurar worker del PDF.js (obligatorio para que funcione localmente)
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  </script>
+
+  <!-- OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- DOCX templating -->
+  <script src="https://cdn.jsdelivr.net/npm/pizzip@3/dist/pizzip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3/build/docxtemplater.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2/dist/FileSaver.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Extractor de analíticas → Plantilla de informe</h1>
+
+    <ol class="steps">
+      <li>1) Sube la analítica (PDF o imagen)</li>
+      <li>2) Sube la plantilla DOCX con {{placeholders}}</li>
+      <li>3) Pulsa “Procesar y generar informe”</li>
+    </ol>
+
+    <section class="inputs">
+      <div class="field">
+        <label>Analítica (PDF o imagen):</label>
+        <input id="fileInput" type="file" accept=".pdf,image/*" />
+      </div>
+
+      <div class="field">
+        <label>Plantilla DOCX:</label>
+        <input id="tplInput" type="file" accept=".docx" />
+      </div>
+    </section>
+
+    <button id="processBtn">Procesar y generar informe</button>
+    <pre id="log" class="log"></pre>
+
+    <details>
+      <summary>Ver texto OCR crudo (depuración)</summary>
+      <pre id="ocrRaw"></pre>
+    </details>
+  </main>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
