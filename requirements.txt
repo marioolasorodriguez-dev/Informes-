@@ -1,0 +1,8 @@
+# Este archivo lista las dependencias de Python para el proyecto de OCR y generación de informes.
+# Para instalar todas las dependencias, ejecuta el siguiente comando en tu terminal:
+# pip install -r requirements.txt
+
+pytesseract
+pdf2image
+python-docx
+Pillow
